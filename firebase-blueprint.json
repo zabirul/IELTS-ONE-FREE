@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account document",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth user identifier" },
+        "displayName": { "type": "string", "maxLength": 100, "description": "Full or display name" },
+        "email": { "type": "string", "maxLength": 150, "description": "Email address" },
+        "photoURL": { "type": "string", "maxLength": 500, "description": "Avatar photo URL" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of account creation" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last update" },
+        "emailVerified": { "type": "boolean", "description": "Verification status" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"], "description": "Account status" },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether onboarding wizard is finished" },
+        "role": { "type": "string", "enum": ["student", "admin"], "description": "User permission role" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "onboardingCompleted", "role"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User target bands, exam track, and study goals",
+      "type": "object",
+      "properties": {
+        "examType": { "type": "string", "enum": ["academic", "general"], "description": "IELTS Exam Track" },
+        "targetOverallBand": { "type": "number", "description": "Target overall IELTS band" },
+        "targetListeningBand": { "type": "number", "description": "Target listening band" },
+        "targetReadingBand": { "type": "number", "description": "Target reading band" },
+        "targetWritingBand": { "type": "number", "description": "Target writing band" },
+        "targetSpeakingBand": { "type": "number", "description": "Target speaking band" },
+        "currentEnglishLevel": { "type": "string", "maxLength": 100, "description": "Self-estimated proficiency" },
+        "targetExamDate": { "type": "string", "maxLength": 50, "description": "Target examination date" },
+        "dailyStudyMinutes": { "type": "number", "description": "Daily study commitment in minutes" },
+        "preferredLanguage": { "type": "string", "maxLength": 20, "description": "Interface language" },
+        "theme": { "type": "string", "enum": ["dark", "light", "system"], "description": "Color theme" },
+        "notificationsEnabled": { "type": "boolean", "description": "Notification preference" },
+        "updatedAt": { "type": "string", "description": "Timestamp of preference update" }
+      },
+      "required": ["examType", "targetOverallBand", "dailyStudyMinutes", "updatedAt"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Progress statistics and estimated band levels",
+      "type": "object",
+      "properties": {
+        "listeningEstimatedBand": { "type": "number", "description": "Latest estimated listening band" },
+        "readingEstimatedBand": { "type": "number", "description": "Latest estimated reading band" },
+        "writingEstimatedBand": { "type": "number", "description": "Latest estimated writing band" },
+        "speakingEstimatedBand": { "type": "number", "description": "Latest estimated speaking band" },
+        "overallEstimatedBand": { "type": "number", "description": "Latest overall estimated band" },
+        "totalPracticeSessions": { "type": "number", "description": "Total completed practice sessions" },
+        "completedMockExams": { "type": "number", "description": "Count of full mock exams taken" },
+        "totalStudyMinutes": { "type": "number", "description": "Accumulated study time" },
+        "currentStreak": { "type": "number", "description": "Current consecutive study days" },
+        "longestStreak": { "type": "number", "description": "Longest consecutive study days" },
+        "lastActivityAt": { "type": "string", "description": "Timestamp of most recent activity" },
+        "updatedAt": { "type": "string", "description": "Last update timestamp" }
+      },
+      "required": ["totalPracticeSessions", "completedMockExams", "currentStreak", "updatedAt"]
+    },
+    "WritingSubmission": {
+      "title": "WritingSubmission",
+      "description": "Evaluated essay submission and score breakdown",
+      "type": "object",
+      "properties": {
+        "examType": { "type": "string", "enum": ["academic", "general"] },
+        "taskType": { "type": "string", "enum": ["task-1", "task-2"] },
+        "promptId": { "type": "string", "maxLength": 100 },
+        "promptTitle": { "type": "string", "maxLength": 200 },
+        "essayText": { "type": "string", "maxLength": 10000 },
+        "wordCount": { "type": "number" },
+        "estimatedBand": { "type": "number" },
+        "criterionScores": { "type": "object" },
+        "strengths": { "type": "array" },
+        "weaknesses": { "type": "array" },
+        "recommendations": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["examType", "taskType", "essayText", "wordCount", "estimatedBand", "createdAt"]
+    },
+    "SpeakingSession": {
+      "title": "SpeakingSession",
+      "description": "Speaking interview or cue card practice evaluation",
+      "type": "object",
+      "properties": {
+        "examType": { "type": "string", "enum": ["academic", "general"] },
+        "practiceMode": { "type": "string", "maxLength": 50 },
+        "speakingPart": { "type": "number" },
+        "topic": { "type": "string", "maxLength": 200 },
+        "transcript": { "type": "string", "maxLength": 15000 },
+        "audioStoragePath": { "type": "string", "maxLength": 500 },
+        "estimatedBand": { "type": "number" },
+        "criterionScores": { "type": "object" },
+        "feedback": { "type": "object" },
+        "durationSeconds": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["speakingPart", "transcript", "estimatedBand", "createdAt"]
+    },
+    "ReadingAttempt": {
+      "title": "ReadingAttempt",
+      "description": "Recorded Reading test score and answers",
+      "type": "object",
+      "properties": {
+        "examType": { "type": "string", "enum": ["academic", "general"] },
+        "testId": { "type": "string", "maxLength": 100 },
+        "testTitle": { "type": "string", "maxLength": 200 },
+        "answers": { "type": "object" },
+        "rawScore": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "estimatedBand": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["examType", "testId", "rawScore", "totalQuestions", "estimatedBand", "createdAt"]
+    },
+    "ListeningAttempt": {
+      "title": "ListeningAttempt",
+      "description": "Recorded Listening test score and answers",
+      "type": "object",
+      "properties": {
+        "examType": { "type": "string", "enum": ["academic", "general"] },
+        "testId": { "type": "string", "maxLength": 100 },
+        "testTitle": { "type": "string", "maxLength": 200 },
+        "answers": { "type": "object" },
+        "rawScore": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "estimatedBand": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["testId", "rawScore", "totalQuestions", "estimatedBand", "createdAt"]
+    },
+    "MockExam": {
+      "title": "MockExam",
+      "description": "Full 4-skill mock examination session",
+      "type": "object",
+      "properties": {
+        "examType": { "type": "string", "enum": ["academic", "general"] },
+        "status": { "type": "string", "enum": ["in-progress", "completed"] },
+        "startedAt": { "type": "string" },
+        "completedAt": { "type": "string" },
+        "listeningBand": { "type": "number" },
+        "readingBand": { "type": "number" },
+        "writingBand": { "type": "number" },
+        "speakingBand": { "type": "number" },
+        "overallEstimatedBand": { "type": "number" },
+        "durationSeconds": { "type": "number" }
+      },
+      "required": ["examType", "status", "startedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Scheduled study task for student calendar",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 500 },
+        "skill": { "type": "string", "enum": ["listening", "reading", "writing", "speaking"] },
+        "dueDate": { "type": "string", "maxLength": 50 },
+        "durationMinutes": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "skill", "completed", "createdAt"]
+    },
+    "VocabularyItem": {
+      "title": "VocabularyItem",
+      "description": "Saved vocabulary entry in personal notebook",
+      "type": "object",
+      "properties": {
+        "word": { "type": "string", "maxLength": 100 },
+        "definition": { "type": "string", "maxLength": 500 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "collocations": { "type": "array" },
+        "example": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "mastery": { "type": "string", "enum": ["new", "learning", "mastered"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["word", "definition", "mastery", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user account profile and registration details"
+    },
+    "/users/{userId}/preferences/{prefDoc}": {
+      "schema": "UserPreferences",
+      "description": "Target bands, exam dates, and interface preferences"
+    },
+    "/users/{userId}/progress/{progDoc}": {
+      "schema": "UserProgress",
+      "description": "Aggregated user statistics and calculated bands"
+    },
+    "/users/{userId}/writingSubmissions/{submissionId}": {
+      "schema": "WritingSubmission",
+      "description": "Student writing task attempts and detailed AI evaluations"
+    },
+    "/users/{userId}/speakingSessions/{sessionId}": {
+      "schema": "SpeakingSession",
+      "description": "Recorded speaking sessions and examiner evaluations"
+    },
+    "/users/{userId}/readingAttempts/{attemptId}": {
+      "schema": "ReadingAttempt",
+      "description": "Student answers and scores for Reading passages"
+    },
+    "/users/{userId}/listeningAttempts/{attemptId}": {
+      "schema": "ListeningAttempt",
+      "description": "Student answers and scores for Listening sections"
+    },
+    "/users/{userId}/mockExams/{examId}": {
+      "schema": "MockExam",
+      "description": "Comprehensive mock examination results"
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": "StudyTask",
+      "description": "Personalized study planner tasks"
+    },
+    "/users/{userId}/vocabulary/{wordId}": {
+      "schema": "VocabularyItem",
+      "description": "Personal vocabulary notebook items"
+    }
+  }
+}

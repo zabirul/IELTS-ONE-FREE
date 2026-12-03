@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <!-- Refined IELTS ONE Brand Monogram -->
+  <!-- Upper-Left Geometric Bracket -->
+  <path d="M 740,112
+    L 272,112
+    L 112,272
+    L 112,740
+    L 228,624
+    L 228,388
+    L 388,228
+    L 624,228
+    Z" fill="#4169E1" stroke-linejoin="round" />
+  
+  <!-- Lower-Right Geometric Bracket (180deg Rotational Symmetry) -->
+  <path d="M 740,112
+    L 272,112
+    L 112,272
+    L 112,740
+    L 228,624
+    L 228,388
+    L 388,228
+    L 624,228
+    Z" fill="#39C6D8" transform="rotate(180, 512, 512)" stroke-linejoin="round" />
+  
+  <!-- Central Precision "I" Monogram -->
+  <path d="M 377,270
+    L 647,270
+    L 647,352
+    L 572,352
+    L 572,672
+    L 647,672
+    L 647,754
+    L 377,754
+    L 377,672
+    L 452,672
+    L 452,352
+    L 377,352
+    Z" fill="#FFFFFF" stroke-linejoin="round" />
+</svg>

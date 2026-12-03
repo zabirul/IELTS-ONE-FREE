@@ -1,0 +1,10 @@
+{
+  "name": "IELTS ONE",
+  "description": "Prepare for IELTS Academic and General Training with AI-powered speaking practice, writing feedback, reading and listening exercises, mock tests, and personalized progress tracking.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

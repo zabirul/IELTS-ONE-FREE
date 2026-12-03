@@ -1,0 +1,11 @@
+# robots.txt for IELTS ONE (https://ieltsone.ai.studio/)
+# Allow search engines to index the public homepage and informational sections
+
+User-agent: *
+Allow: /
+
+# Disallow private API proxy endpoints
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://ieltsone.ai.studio/sitemap.xml

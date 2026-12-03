@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Test connection document for initial boot verification
+    match /test/connection {
+      allow read: if true;
+    }
+
+    // User document rules
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // Disallow querying users collection directly
+
+      // Users can create their own profile, cannot set role to admin
+      allow create: if isOwner(userId) 
+        && isValidId(userId)
+        && request.resource.data.uid == userId
+        && (!('role' in request.resource.data) || request.resource.data.role == 'student');
+
+      // Users can update their own profile, but cannot escalate to admin
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && request.resource.data.uid == userId
+        && (!('role' in request.resource.data) || request.resource.data.role == resource.data.role || request.resource.data.role == 'student');
+
+      allow delete: if isOwner(userId);
+
+      // Preferences subcollection (profile, goals)
+      match /preferences/{prefDoc} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // Progress subcollection (overview, calculated bands)
+      match /progress/{progDoc} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // Writing submissions subcollection
+      match /writingSubmissions/{submissionId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // Speaking sessions subcollection
+      match /speakingSessions/{sessionId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // Reading attempts subcollection
+      match /readingAttempts/{attemptId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // Listening attempts subcollection
+      match /listeningAttempts/{attemptId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // Mock exams subcollection
+      match /mockExams/{examId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // Study tasks subcollection
+      match /studyTasks/{taskId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      // Vocabulary notebook subcollection
+      match /vocabulary/{wordId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId);
+      }
+    }
+  }
+}
